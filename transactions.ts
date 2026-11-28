@@ -5,9 +5,12 @@ function mapPlayers(players: IYahooPlayers): IPlayer[] {
     .map((entry) => entry[1].player)
     .filter((entry) => entry)
     .map((playerTrans) => {
-      let transactionData = playerTrans[1].transaction_data;
-      if (Array.isArray(transactionData)) {
-        [transactionData] = transactionData;
+      const rawTransactionData = playerTrans[1].transaction_data;
+      const transactionData = Array.isArray(rawTransactionData)
+        ? rawTransactionData[0]
+        : rawTransactionData;
+      if (!transactionData) {
+        throw new Error('Unexpected Yahoo response: empty transaction_data');
       }
       return {
         ...transactionData,
@@ -99,7 +102,13 @@ export async function getAll(
 
   const responseBody: IYahooResponse = await response.json();
 
-  return Object.entries(responseBody.fantasy_content.league[1].transactions)
+  const leagueTransactions =
+    responseBody.fantasy_content.league[1]?.transactions;
+  if (!leagueTransactions) {
+    throw new Error('Unexpected Yahoo response: missing league transactions');
+  }
+
+  return Object.entries(leagueTransactions)
     .map((entry) => entry[1].transaction)
     .filter((transaction) => transaction)
     .filter((transaction) => transaction[0].status === 'successful')

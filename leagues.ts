@@ -64,11 +64,17 @@ export async function update(user: IUser, httpLib: typeof fetch = fetch) {
 
   const users: IYahooResponse = await response.json();
 
-  const { games } = users.fantasy_content.users[0].user[1];
-  if (!Object.keys(games).length) {
+  const yahooUser = users.fantasy_content.users[0]?.user[1];
+
+  if (!yahooUser || !Object.keys(yahooUser.games).length) {
     return;
   }
-  const yahooLeagues = games[0].game[1].leagues;
+
+  const yahooLeagues = yahooUser.games[0]?.game[1].leagues;
+
+  if (!yahooLeagues) {
+    return;
+  }
 
   const leagues = Object.entries(yahooLeagues)
     .filter((entry) => entry[1].league)

@@ -36,17 +36,17 @@ const userSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-userSchema.methods.renewToken = async function renewToken() {
+userSchema.methods['renewToken'] = async function renewToken() {
   const token = yahooAuth.createToken(
-    this.accessToken,
-    this.refreshToken,
+    this['accessToken'],
+    this['refreshToken'],
     'bearer',
     {},
   );
   const newToken = await token.refresh();
-  this.accessToken = newToken.accessToken;
+  this['accessToken'] = newToken.accessToken;
   // biome-ignore lint/suspicious/noExplicitAny: incorrect type
-  this.expires = (newToken as any).expires;
+  this['expires'] = (newToken as any).expires;
 };
 
 export default mongoose.model<IUser>('User', userSchema);

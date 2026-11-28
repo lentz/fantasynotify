@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
+import type { ParamsDictionary } from 'express-serve-static-core';
 import mongoose from 'mongoose';
 import * as leagues from './leagues.ts';
 import User from './User.ts';
@@ -27,10 +28,18 @@ interface IIndexContext {
   successMessage?: string;
 }
 
-export async function authCallback(req: Request, res: Response) {
+export async function authCallback(
+  req: Request<
+    ParamsDictionary,
+    unknown,
+    unknown,
+    { error?: string; state: string }
+  >,
+  res: Response,
+) {
   let context: IIndexContext = {};
   if (req.query.error) {
-    throw new Error(req.query.error as string);
+    throw new Error(req.query.error);
   }
   if (!Object.keys(req.query).length) {
     context = {
@@ -64,7 +73,7 @@ export async function authCallback(req: Request, res: Response) {
   return res.render('index', context);
 }
 
-export async function unsubscribe(req: Request, res: Response) {
+export async function unsubscribe(req: Request<{ id: string }>, res: Response) {
   if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
     return res.render('index', { errorMessage: 'Invalid user ID' });
   }
