@@ -19,7 +19,10 @@ app.use(
 );
 app.use(morgan('combined'));
 app.use(express.urlencoded({ extended: false }));
-const handlebars = handlebarsExpress.create({ extname: '.hbs' });
+const handlebars = handlebarsExpress.create({
+  defaultLayout: false,
+  extname: '.hbs',
+});
 app.engine('.hbs', handlebars.engine);
 app.set('view engine', '.hbs');
 
