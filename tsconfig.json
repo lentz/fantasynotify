@@ -2,7 +2,6 @@
   "compilerOptions": {
     "module": "nodenext",
     "skipLibCheck": true,
-    "outDir": "./dist",
     "exactOptionalPropertyTypes": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
