@@ -34,13 +34,14 @@ for (const user of users) {
     });
     // biome-ignore lint/suspicious/noExplicitAny: Always an Error
   } catch (err: any) {
-    hadErrors = true;
-    if (err.body?.error === 'INVALID_REFRESH_TOKEN') {
+    if (err.body?.error === 'invalid_grant') {
       console.log(`Deleting user '${user.email}' with revoked refresh token`);
       await user.deleteOne();
     } else if (err.code) {
+      hadErrors = true;
       console.error(`HTTP ${err.code}: ${JSON.stringify(err.body, null, 2)}`);
     } else {
+      hadErrors = true;
       console.error((err as Error).stack);
     }
   }
