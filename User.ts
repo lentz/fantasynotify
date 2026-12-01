@@ -36,16 +36,21 @@ const userSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
+// biome-ignore lint/complexity/useLiteralKeys: Mongoose methods use an index signature.
 userSchema.methods['renewToken'] = async function renewToken() {
   const token = yahooAuth.createToken(
+    // biome-ignore lint/complexity/useLiteralKeys: Mongoose document properties use an index signature.
     this['accessToken'],
+    // biome-ignore lint/complexity/useLiteralKeys: Mongoose document properties use an index signature.
     this['refreshToken'],
     'bearer',
     {},
   );
   const newToken = await token.refresh();
+  // biome-ignore lint/complexity/useLiteralKeys: Mongoose document properties use an index signature.
   this['accessToken'] = newToken.accessToken;
   // biome-ignore lint/suspicious/noExplicitAny: incorrect type
+  // biome-ignore lint/complexity/useLiteralKeys: Mongoose document properties use an index signature.
   this['expires'] = (newToken as any).expires;
 };
 
