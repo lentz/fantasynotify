@@ -114,7 +114,10 @@ describe('notification', () => {
 
     assert.equal(send.mock.callCount(), 1);
     const mailerArg = send.mock.calls[0].arguments[0];
-    assert.equal(mailerArg.from, 'Fantasy Notify <onboarding@resend.dev>');
+    assert.equal(
+      mailerArg.from,
+      'Fantasy Notify <fantasynotify@mail.jesselentz.com>',
+    );
     assert.equal(mailerArg.to, 'test@test.com');
     assert.equal(mailerArg.subject, 'New transactions in Test League');
     t.assert.snapshot(mailerArg.html.split('\n'));

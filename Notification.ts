@@ -61,7 +61,7 @@ export default class Notification {
     console.log(`Sending notification to ${this.user.email}`);
     const message = {
       to: this.user.email,
-      from: 'Fantasy Notify <onboarding@resend.dev>',
+      from: 'Fantasy Notify <fantasynotify@mail.jesselentz.com>',
       subject: `New transactions in ${Object.keys(this.leagueTransactions).join(
         ', ',
       )}`,
