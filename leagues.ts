@@ -64,8 +64,6 @@ export async function update(user: IUser, httpLib: typeof fetch = fetch) {
 
   const users: IYahooResponse = await response.json();
 
-  console.debug(`Yahoo user response: ${JSON.stringify(users, null, 2)}`);
-
   const yahooUser = users.fantasy_content.users[0]?.user[1];
 
   if (!yahooUser || !Object.keys(yahooUser.games).length) {
