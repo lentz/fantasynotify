@@ -27,7 +27,7 @@
     "express": "^5.3.0",
     "express-handlebars": "^9.0.6",
     "handlebars": "^4.7.10",
-    "helmet": "^8.3.0",
+    "helmet": "^9.0.0",
     "mongoose": "^9.13.5",
     "morgan": "^1.12.1",
     "resend": "^6.41.0",
