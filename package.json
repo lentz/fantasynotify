@@ -30,7 +30,7 @@
     "helmet": "^8.3.0",
     "mongoose": "^9.13.5",
     "morgan": "^1.12.1",
-    "resend": "^6.41.0",
+    "resend": "^6.49.0",
     "zod": "^4.6.6"
   },
   "devDependencies": {
